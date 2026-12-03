@@ -1,3 +1,4 @@
+import errno
 import os
 import re
 import sys
@@ -167,13 +168,13 @@ def runCheckov(config, srcDir):
 
     # If rules are specified, it's because the tool is relying on the UI patterns. If not, it's using the configuration file
     if config.rules != [] and config.rules[1] == '' and config_file_opts != []: #if rules are empty but there's a config file
-        command = ['checkov', '-o', 'json', '--quiet', '--skip-download'] + config_file_opts + file_opts
+        command = ['checkov', '-o', 'json', '--quiet', '--skip-download'] + config_file_opts
         if configFileSetsFrameworks(checkov_config):
             frameworks = None
         else:
             frameworks = selectFrameworks(config.files or listFiles(srcDir), ['-c', ''])
     else: # if there are rules
-        command = ['checkov', '-o', 'json', '--quiet', '--skip-download'] + config.rules + file_opts
+        command = ['checkov', '-o', 'json', '--quiet', '--skip-download'] + config.rules
         frameworks = selectFrameworks(config.files or listFiles(srcDir), config.rules)
 
     if frameworks == []:
@@ -182,12 +183,13 @@ def runCheckov(config, srcDir):
         command = command + ['--framework', ','.join(frameworks)]
 
     global checkovProcess
-    checkovProcess = Popen(
-        command,
-        stdout=PIPE,
-        cwd=srcDir,
-        env=processEnv
-    )
+    try:
+        checkovProcess = Popen(command + file_opts, stdout=PIPE, cwd=srcDir, env=processEnv)
+    except OSError as e:
+        if e.errno != errno.E2BIG or not config.files:
+            raise
+        print(f"{len(config.files)} files do not fit in the command line, scanning the whole directory", file=sys.stderr)
+        checkovProcess = Popen(command + ['-d', '.'], stdout=PIPE, cwd=srcDir, env=processEnv)
 
     stdout = checkovProcess.communicate()[0]
 
