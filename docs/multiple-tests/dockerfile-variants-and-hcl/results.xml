@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<checkstyle version="4.3">
+    <file name="main.hcl">
+        <error source="CKV_AWS_20" line="1" message="S3 Bucket has an ACL defined which allows public READ access." severity="warning" />
+    </file>
+    <file name="svc/Dockerfile.prod">
+        <error source="CKV_DOCKER_7" line="1" message="Ensure the base image uses a non latest version tag" severity="warning" />
+        <error source="CKV_DOCKER_2" line="1" message="Ensure that HEALTHCHECK instructions have been added to container images" severity="warning" />
+    </file>
+</checkstyle>
