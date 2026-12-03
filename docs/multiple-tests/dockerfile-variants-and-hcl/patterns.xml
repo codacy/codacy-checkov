@@ -1,0 +1,5 @@
+<module name="root">
+    <module name="CKV_AWS_20" />
+    <module name="CKV_DOCKER_2" />
+    <module name="CKV_DOCKER_7" />
+</module>

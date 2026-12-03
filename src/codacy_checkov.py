@@ -1,6 +1,8 @@
 import os
+import re
 import sys
 import json
+import yaml
 import jsonpickle
 from subprocess import Popen, PIPE
 import signal
@@ -75,6 +77,7 @@ JSON_FRAMEWORKS = ['kubernetes', 'cloudformation', 'openapi', 'arm', 'terraform_
 
 FRAMEWORKS_BY_EXTENSION = {
     '.tf': ['terraform'],
+    '.hcl': ['terraform'],
     '.json': JSON_FRAMEWORKS,
     '.yaml': YAML_FRAMEWORKS,
     '.yml': YAML_FRAMEWORKS,
@@ -86,7 +89,6 @@ FRAMEWORKS_BY_FILE_NAME = {
     'Chart.yaml': ['helm'],
     'kustomization.yaml': ['kustomize'],
     'kustomization.yml': ['kustomize'],
-    'Dockerfile': ['dockerfile'],
     'serverless.yml': ['serverless'],
     'serverless.yaml': ['serverless'],
     'bitbucket-pipelines.yml': ['bitbucket_pipelines'],
@@ -95,11 +97,17 @@ FRAMEWORKS_BY_FILE_NAME = {
     'azure-pipelines.yaml': ['azure_pipelines'],
 }
 
+DOCKERFILE_NAME = re.compile(r"^(?:.+\.)?[Dd]ockerfile(?:\..+)?$(?<!\.[Dd]ockerignore)")
+
 
 def frameworksForFile(path):
     name = os.path.basename(path)
     extension = os.path.splitext(name)[1]
     frameworks = FRAMEWORKS_BY_FILE_NAME.get(name, []) + FRAMEWORKS_BY_EXTENSION.get(extension, [])
+    if DOCKERFILE_NAME.fullmatch(name):
+        frameworks = frameworks + ['dockerfile']
+    if name.endswith('.tf.json'):
+        frameworks = frameworks + ['terraform']
     normalized = '/' + os.path.normpath(path).replace(os.sep, '/').lstrip('/')
     if extension in ('.yml', '.yaml'):
         if '/.github/workflows/' in normalized:
@@ -135,8 +143,12 @@ def selectFrameworks(files, rules):
 
 
 def configFileSetsFrameworks(configFile):
-    with open(configFile, 'r') as file:
-        return any(line.split(':')[0].strip() in ('framework', 'skip-framework') for line in file)
+    with open(configFile, 'r', encoding='utf-8') as file:
+        try:
+            checkovConfig = yaml.safe_load(file)
+        except yaml.YAMLError:
+            return False
+    return isinstance(checkovConfig, dict) and any(key in checkovConfig for key in ('framework', 'skip-framework'))
 
 
 def runCheckov(config, srcDir):
