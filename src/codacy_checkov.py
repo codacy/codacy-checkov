@@ -70,6 +70,7 @@ def runCheckov(config, srcDir):
     processEnv["https_proxy"] = "https://127.0.0.1"
     processEnv["LOG_LEVEL"] = "INFO"
     processEnv["RENDER_EDGES_DUPLICATE_ITER_COUNT"] = "10"
+    processEnv.setdefault("CHECKOV_PARALLELIZATION_TYPE", "none")
 
     checkov_config = findCheckovConfigFile(srcDir)
     config_file_opts = ['--config-file', checkov_config] if checkov_config else []
