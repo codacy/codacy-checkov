@@ -1,4 +1,4 @@
 cffi==2.1.0
 checkov==3.4.14
 jsonpickle==4.1.2
-packaging>=23.1
+packaging>=26.4
