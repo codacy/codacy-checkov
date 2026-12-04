@@ -188,10 +188,9 @@ def runCheckov(config, srcDir):
 
     stdout = checkovProcess.communicate(json.dumps(command + file_opts).encode('utf-8'))[0]
 
-    if len(stdout) > 0:
-        return json.loads(stdout.decode('utf-8'))
-    else:
-        return None
+    if len(stdout) == 0:
+        raise RuntimeError(f"Checkov exited with code {checkovProcess.returncode} without output")
+    return json.loads(stdout.decode('utf-8'))
 
 
 def readConfiguration(configFile):
@@ -225,14 +224,14 @@ def runTool(configFile, srcDir):
     res = []
 
     for report in reports:
-        if 'results' in report: # if the tool runs without specified files 'results' key does not exist
+        if 'results' in report: # when Checkov finds no resources it returns only a summary, without 'results'
             failed_checks = report['results']['failed_checks']
             for failed_check in failed_checks:
                 filename = failed_check['repo_file_path'].lstrip('/')
                 res.append(Result(
                     filename, failed_check['check_name'], failed_check['check_id'], failed_check['file_line_range'][0]))
         else:
-            print("No specified files")
+            print("Checkov found no resources to scan", file=sys.stderr)
     return res
 
 

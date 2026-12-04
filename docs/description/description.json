@@ -7,10 +7,6 @@
   "title" : "Ensure that HTTP (port 80) access is restricted from the internet",
   "parameters" : [ ]
 }, {
-  "patternId" : "CKV_AWS_140",
-  "title" : "Ensure that RDS global clusters are encrypted",
-  "parameters" : [ ]
-}, {
   "patternId" : "CKV_K8S_79",
   "title" : "Ensure that the admission control plugin AlwaysAdmit is not set",
   "parameters" : [ ]
@@ -25,6 +21,10 @@
 }, {
   "patternId" : "CKV_AZURE_73",
   "title" : "Ensure that Automation account variables are encrypted",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_GCP_147",
+  "title" : "Ensure Vertex AI Workbench instances have Secure Boot enabled",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_OCI_15",
@@ -79,8 +79,20 @@
   "title" : "Ensure PostgreSQL database 'log_temp_files flag is set to '0'",
   "parameters" : [ ]
 }, {
+  "patternId" : "CKV_AWS_140",
+  "title" : "Ensure that RDS global clusters are encrypted",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_AZURE_264",
+  "title" : "Ensure that SQL Server (TCP port 1433) access is restricted from the internet",
+  "parameters" : [ ]
+}, {
   "patternId" : "CKV_PAN_1",
   "title" : "Ensure no hard coded PAN-OS credentials exist in provider",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_GCP_136",
+  "title" : "Ensure Google compute firewall ingress does not allow unrestricted Telnet port 23 access",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_GCP_50",
@@ -147,8 +159,16 @@
   "title" : "Ensure storage account is configured without blob anonymous access",
   "parameters" : [ ]
 }, {
+  "patternId" : "CKV_ALI_49",
+  "title" : "Ensure no security groups allow ingress from 0.0.0.0:0 to port 5500",
+  "parameters" : [ ]
+}, {
   "patternId" : "CKV_AZURE_78",
   "title" : "Ensure FTP deployments are disabled",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_GCP_141",
+  "title" : "Ensure SQL Server database '3625' trace flag is set to 'on'",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_AWS_45",
@@ -217,6 +237,10 @@
 }, {
   "patternId" : "CKV_GCP_41",
   "title" : "Ensure that IAM users are not assigned the Service Account User or Service Account Token Creator roles at project level",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_AZURE_253",
+  "title" : "Ensure that FTP (TCP port 21) access is restricted from the internet",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_AZURE_235",
@@ -359,10 +383,6 @@
   "title" : "Ensure that the expiration date is set on all secrets",
   "parameters" : [ ]
 }, {
-  "patternId" : "CKV_AWS_318",
-  "title" : "Ensure Elasticsearch domains are configured with at least three dedicated master nodes for HA",
-  "parameters" : [ ]
-}, {
   "patternId" : "CKV2_GCP_33",
   "title" : "Ensure Vertex AI endpoint is private",
   "parameters" : [ ]
@@ -459,6 +479,14 @@
   "title" : "Ensure that all NACL are attached to subnets",
   "parameters" : [ ]
 }, {
+  "patternId" : "CKV_AZURE_267",
+  "title" : "Ensure that VNC Listener (TCP port 5500) access is restricted from the internet",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_AWS_318",
+  "title" : "Ensure Elasticsearch domains are configured with at least three dedicated master nodes for HA",
+  "parameters" : [ ]
+}, {
   "patternId" : "CKV2_ANSIBLE_5",
   "title" : "Ensure that SSL validation isn't disabled with dnf",
   "parameters" : [ ]
@@ -503,12 +531,16 @@
   "title" : "Azure Storage Account access key",
   "parameters" : [ ]
 }, {
-  "patternId" : "CKV_GITHUB_11",
-  "title" : "Ensure GitHub branch protection dismisses stale review on new commit",
-  "parameters" : [ ]
-}, {
   "patternId" : "CKV_AWS_252",
   "title" : "Ensure CloudTrail defines an SNS Topic",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_AZURE_278",
+  "title" : "Ensure that Microsoft Defender for Cloud is set to On for DNS",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_GCP_130",
+  "title" : "Ensure Google compute firewall ingress does not allow unrestricted MongoDB port 27017 access",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_AWS_198",
@@ -577,6 +609,14 @@
 }, {
   "patternId" : "CKV_AZURE_100",
   "title" : "Ensure that Cosmos DB accounts have customer-managed keys to encrypt data at rest",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_GITHUB_11",
+  "title" : "Ensure GitHub branch protection dismisses stale review on new commit",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_ALI_52",
+  "title" : "Ensure no security groups allow ingress from 0.0.0.0:0 to port 21",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_AWS_212",
@@ -691,8 +731,16 @@
   "title" : "Ensure DocumentDB TLS is not disabled",
   "parameters" : [ ]
 }, {
+  "patternId" : "CKV_AZURE_272",
+  "title" : "Ensure that Microsoft Defender for Cloud is set to On for Cosmos DB",
+  "parameters" : [ ]
+}, {
   "patternId" : "CKV_CIRCLECIPIPELINES_1",
   "title" : "Ensure the pipeline image uses a non latest version tag",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_GCP_148",
+  "title" : "Ensure Vertex AI Workbench instances have Integrity Monitoring enabled",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_AWS_278",
@@ -723,12 +771,16 @@
   "title" : "Enable vulnerability scanning for container images.",
   "parameters" : [ ]
 }, {
-  "patternId" : "CKV_NCP_3",
-  "title" : "Ensure no security group rules allow outbound traffic to 0.0.0.0/0",
-  "parameters" : [ ]
-}, {
   "patternId" : "CKV_DOCKER_4",
   "title" : "Ensure that COPY is used instead of ADD in Dockerfiles",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_AZURE_256",
+  "title" : "Ensure that MSQL (TCP port 4333) access is restricted from the internet",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_NCP_3",
+  "title" : "Ensure no security group rules allow outbound traffic to 0.0.0.0/0",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_AZURE_45",
@@ -785,6 +837,10 @@
 }, {
   "patternId" : "CKV_AWS_111",
   "title" : "Ensure IAM policies does not allow write access without constraints",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_AZURE_261",
+  "title" : "Ensure that DNS (UDP port 53) access is restricted from the internet",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_SECRET_12",
@@ -875,12 +931,16 @@
   "title" : "Ensure EC2 Auto Scaling groups use EC2 launch templates",
   "parameters" : [ ]
 }, {
+  "patternId" : "CKV_K8S_82",
+  "title" : "Ensure that the admission control plugin ServiceAccount is set",
+  "parameters" : [ ]
+}, {
   "patternId" : "CKV_GCP_115",
   "title" : "Ensure basic roles are not used at organization level.",
   "parameters" : [ ]
 }, {
-  "patternId" : "CKV_K8S_82",
-  "title" : "Ensure that the admission control plugin ServiceAccount is set",
+  "patternId" : "CKV_GCP_137",
+  "title" : "Ensure GCP PostgreSQL 'log_error_verbosity' flag is set to 'default' or stricter",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV2_AWS_49",
@@ -985,10 +1045,6 @@
 }, {
   "patternId" : "CKV_AZURE_80",
   "title" : "Ensure that 'Net Framework' version is the latest, if used as a part of the web app",
-  "parameters" : [ ]
-}, {
-  "patternId" : "CKV_AZURE_189",
-  "title" : "Ensure that Azure Key Vault disables public network access",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_AWS_227",
@@ -1105,6 +1161,14 @@
 }, {
   "patternId" : "CKV_AWS_92",
   "title" : "Ensure the ELB has access logging enabled",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_AZURE_189",
+  "title" : "Ensure that Azure Key Vault disables public network access",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_AZURE_275",
+  "title" : "Ensure that Microsoft Defender for Cloud agentless container vulnerability assessment is enabled",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_AZURE_49",
@@ -1325,6 +1389,10 @@
 }, {
   "patternId" : "CKV2_AWS_38",
   "title" : "Ensure Domain Name System Security Extensions (DNSSEC) signing is enabled for Amazon Route 53 public hosted zones",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_ALI_55",
+  "title" : "Ensure no security groups allow ingress from 0.0.0.0:0 to port 1434",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_AWS_342",
@@ -1555,10 +1623,6 @@
   "title" : "CloudFront Distribution should have WAF enabled",
   "parameters" : [ ]
 }, {
-  "patternId" : "CKV_ALI_3",
-  "title" : "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389",
-  "parameters" : [ ]
-}, {
   "patternId" : "CKV_AZURE_42",
   "title" : "Ensure the key vault is recoverable",
   "parameters" : [ ]
@@ -1591,6 +1655,10 @@
   "title" : "Ensure Legacy Authorization is set to Disabled on Kubernetes Engine Clusters",
   "parameters" : [ ]
 }, {
+  "patternId" : "CKV_AZURE_259",
+  "title" : "Ensure that NetBIOS Datagram Service (UDP port 138) access is restricted from the internet",
+  "parameters" : [ ]
+}, {
   "patternId" : "CKV_AWS_280",
   "title" : "Ensure Neptune snapshot is encrypted by KMS using a customer managed Key (CMK)",
   "parameters" : [ ]
@@ -1615,6 +1683,14 @@
   "title" : "Ensure Amazon SageMaker Flow Definition uses KMS for output configurations",
   "parameters" : [ ]
 }, {
+  "patternId" : "CKV_ALI_3",
+  "title" : "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_AZURE_266",
+  "title" : "Ensure that Telnet (TCP port 23) access is restricted from the internet",
+  "parameters" : [ ]
+}, {
   "patternId" : "CKV_AWS_205",
   "title" : "Ensure to Limit AMI launch Permissions",
   "parameters" : [ ]
@@ -1637,6 +1713,10 @@
 }, {
   "patternId" : "CKV_GCP_73",
   "title" : "Ensure Cloud Armor prevents message lookup in Log4j2. See CVE-2021-44228 aka log4jshell",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_AZURE_277",
+  "title" : "Ensure that Microsoft Defender for Cloud File Integrity Monitoring is enabled",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_K8S_38",
@@ -1711,10 +1791,6 @@
   "title" : "Ensure that Azure Synapse Workspace vulnerability assessment is enabled",
   "parameters" : [ ]
 }, {
-  "patternId" : "CKV_AZURE_68",
-  "title" : "Ensure that PostgreSQL server disables public network access",
-  "parameters" : [ ]
-}, {
   "patternId" : "CKV2_AZURE_51",
   "title" : "Ensure Synapse SQL Pool has a security alert policy",
   "parameters" : [ ]
@@ -1751,6 +1827,10 @@
   "title" : "Ensure Cloud build workers are private",
   "parameters" : [ ]
 }, {
+  "patternId" : "CKV_GCP_144",
+  "title" : "Ensure GCP PostgreSQL 'log_min_error_statement' flag is set to 'error' or a higher severity",
+  "parameters" : [ ]
+}, {
   "patternId" : "CKV_AZURE_251",
   "title" : "Ensure Azure Virtual Machine disks are configured without public network access",
   "parameters" : [ ]
@@ -1781,6 +1861,14 @@
 }, {
   "patternId" : "CKV_AZURE_164",
   "title" : "Ensures that ACR uses signed/trusted images",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_ALI_53",
+  "title" : "Ensure no security groups allow ingress from 0.0.0.0:0 to port 25",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_AZURE_68",
+  "title" : "Ensure that PostgreSQL server disables public network access",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_AWS_317",
@@ -1887,10 +1975,6 @@
   "title" : "Neptune DB clusters should be configured to copy tags to snapshots",
   "parameters" : [ ]
 }, {
-  "patternId" : "CKV_GCP_84",
-  "title" : "Ensure Artifact Registry Repositories are encrypted with Customer Supplied Encryption Keys (CSEK)",
-  "parameters" : [ ]
-}, {
   "patternId" : "CKV_AZURE_175",
   "title" : "Ensure Web PubSub uses a SKU with an SLA",
   "parameters" : [ ]
@@ -1903,10 +1987,6 @@
   "title" : "Ensure EMR Cluster security configuration encrypts InTransit",
   "parameters" : [ ]
 }, {
-  "patternId" : "CKV_OPENAPI_1",
-  "title" : "Ensure that securityDefinitions is defined and not empty - version 2.0 files",
-  "parameters" : [ ]
-}, {
   "patternId" : "CKV2_AWS_50",
   "title" : "Ensure AWS ElastiCache Redis cluster with Multi-AZ Automatic Failover feature set to enabled",
   "parameters" : [ ]
@@ -1917,6 +1997,18 @@
 }, {
   "patternId" : "CKV2_AWS_21",
   "title" : "Ensure that all IAM users are members of at least one IAM group.",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_OPENAPI_1",
+  "title" : "Ensure that securityDefinitions is defined and not empty - version 2.0 files",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_ALI_45",
+  "title" : "Ensure no security groups allow ingress from 0.0.0.0:0 to port 1521",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_AZURE_273",
+  "title" : "Ensure that Microsoft Defender for Cloud is set to On for Databases",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_GITHUB_26",
@@ -1959,6 +2051,10 @@
   "title" : "Ensure all data stored in the Redshift cluster is securely encrypted at rest",
   "parameters" : [ ]
 }, {
+  "patternId" : "CKV_AZURE_262",
+  "title" : "Ensure that PostgreSQL (TCP port 5432) access is restricted from the internet",
+  "parameters" : [ ]
+}, {
   "patternId" : "CKV_K8S_10",
   "title" : "CPU requests should be set",
   "parameters" : [ ]
@@ -1973,6 +2069,10 @@
 }, {
   "patternId" : "CKV_GCP_42",
   "title" : "Ensure that Service Account has no Admin privileges",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_AZURE_254",
+  "title" : "Ensure that FTP-Data (TCP port 20) access is restricted from the internet",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV2_AZURE_57",
@@ -2001,6 +2101,14 @@
 }, {
   "patternId" : "CKV_AWS_202",
   "title" : "Ensure MemoryDB data is encrypted in transit",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_GCP_133",
+  "title" : "Ensure Google compute firewall ingress does not allow unrestricted POP3 port 110 access",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_GCP_84",
+  "title" : "Ensure Artifact Registry Repositories are encrypted with Customer Supplied Encryption Keys (CSEK)",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_YC_14",
@@ -2075,16 +2183,16 @@
   "title" : "Ensure that Auto Scaling is enabled on your DynamoDB tables",
   "parameters" : [ ]
 }, {
-  "patternId" : "CKV_AZURE_72",
-  "title" : "Ensure that remote debugging is not enabled for app services",
-  "parameters" : [ ]
-}, {
   "patternId" : "CKV2_GCP_8",
   "title" : "Ensure that Cloud KMS Key Rings are not anonymously or publicly accessible",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_AZURE_150",
   "title" : "Ensure Machine Learning Compute Cluster Minimum Nodes Set To 0",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_AZURE_255",
+  "title" : "Ensure that ICMP access is restricted from the internet",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV2_GCP_37",
@@ -2121,6 +2229,10 @@
 }, {
   "patternId" : "CKV_AWS_328",
   "title" : "Ensure that ALB is configured with defensive or strictest desync mitigation mode",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_GCP_150",
+  "title" : "Ensure Vertex AI Workbench instances have automatic upgrades enabled",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_CIRCLECIPIPELINES_4",
@@ -2193,6 +2305,14 @@
 }, {
   "patternId" : "CKV_AWS_171",
   "title" : "Ensure EMR Cluster security configuration encryption is using SSE-KMS",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_AZURE_72",
+  "title" : "Ensure that remote debugging is not enabled for app services",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_ALI_57",
+  "title" : "Ensure no security groups allow ingress from 0.0.0.0:0 to port 53",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_AWS_110",
@@ -2307,16 +2427,24 @@
   "title" : "Ensure AWS Lambda function is configured to validate code-signing",
   "parameters" : [ ]
 }, {
+  "patternId" : "CKV_ALI_54",
+  "title" : "Ensure no security groups allow ingress from 0.0.0.0:0 to port 5432",
+  "parameters" : [ ]
+}, {
   "patternId" : "CKV_AWS_35",
   "title" : "Ensure CloudTrail logs are encrypted at rest using KMS CMKs",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_GCP_83",
+  "title" : "Ensure PubSub Topics are encrypted with Customer Supplied Encryption Keys (CSEK)",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV2_DOCKER_14",
   "title" : "Ensure that certificate validation isn't disabled for git by setting the environment variable 'GIT_SSL_NO_VERIFY' to any value",
   "parameters" : [ ]
 }, {
-  "patternId" : "CKV_GCP_83",
-  "title" : "Ensure PubSub Topics are encrypted with Customer Supplied Encryption Keys (CSEK)",
+  "patternId" : "CKV_GCP_134",
+  "title" : "Ensure Google compute firewall ingress does not allow unrestricted PostgreSQL port 5432 access",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV2_DOCKER_17",
@@ -2405,6 +2533,10 @@
 }, {
   "patternId" : "CKV_PAN_7",
   "title" : "Ensure security rules do not have 'source_addresses' and 'destination_addresses' both containing values of 'any'",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_AZURE_276",
+  "title" : "Ensure that Microsoft Defender for Cloud agentless scanning for machines is enabled",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_AZURE_48",
@@ -2599,10 +2731,6 @@
   "title" : "Ensure that PostgreSQL Flexible server enables geo-redundant backups",
   "parameters" : [ ]
 }, {
-  "patternId" : "CKV2_AZURE_14",
-  "title" : "Ensure that Unattached disks are encrypted",
-  "parameters" : [ ]
-}, {
   "patternId" : "CKV_YC_8",
   "title" : "Ensure Kubernetes node group auto-upgrade is enabled.",
   "parameters" : [ ]
@@ -2699,6 +2827,14 @@
   "title" : "Ensure DynamoDB global table point in time recovery (backup) is enabled",
   "parameters" : [ ]
 }, {
+  "patternId" : "CKV2_AZURE_14",
+  "title" : "Ensure that Unattached disks are encrypted",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_AZURE_265",
+  "title" : "Ensure that SQL Server Browser (UDP port 1434) access is restricted from the internet",
+  "parameters" : [ ]
+}, {
   "patternId" : "CKV_AZURE_169",
   "title" : "Ensure Azure Kubernetes Cluster (AKS) nodes use scale sets",
   "parameters" : [ ]
@@ -2781,6 +2917,10 @@
 }, {
   "patternId" : "CKV_GCP_87",
   "title" : "Ensure Data fusion instances are private",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_GCP_128",
+  "title" : "Ensure Google compute firewall ingress does not allow unrestricted DNS port 53 access",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_AWS_270",
@@ -2867,6 +3007,10 @@
   "title" : "Ensure that only encrypted EBS volumes are attached to EC2 instances",
   "parameters" : [ ]
 }, {
+  "patternId" : "CKV_ALI_50",
+  "title" : "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80",
+  "parameters" : [ ]
+}, {
   "patternId" : "CKV_K8S_40",
   "title" : "Containers should run as a high UID to avoid host conflict",
   "parameters" : [ ]
@@ -2889,10 +3033,6 @@
 }, {
   "patternId" : "CKV_GCP_80",
   "title" : "Ensure Big Query Tables are encrypted with Customer Supplied Encryption Keys (CSEK)",
-  "parameters" : [ ]
-}, {
-  "patternId" : "CKV_AWS_366",
-  "title" : "Ensure AWS Cognito identity pool does not allow unauthenticated guest access",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_YC_9",
@@ -2975,6 +3115,14 @@
   "title" : "Ensure cosmosdb does not allow privileged escalation by restricting management plane changes",
   "parameters" : [ ]
 }, {
+  "patternId" : "CKV_AZURE_258",
+  "title" : "Ensure that NetBIOS Name Service (UDP port 137) access is restricted from the internet",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_AWS_366",
+  "title" : "Ensure AWS Cognito identity pool does not allow unauthenticated guest access",
+  "parameters" : [ ]
+}, {
   "patternId" : "CKV_ANSIBLE_6",
   "title" : "Ensure that the force parameter is not used, as it disables signature validation and allows packages to be downgraded which can leave the system in a broken or inconsistent state",
   "parameters" : [ ]
@@ -3049,6 +3197,10 @@
 }, {
   "patternId" : "CKV_AWS_94",
   "title" : "Ensure Glue Data Catalog Encryption is enabled",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_AZURE_269",
+  "title" : "Ensure that Windows RPC (TCP port 135) access is restricted from the internet",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV2_AWS_68",
@@ -3243,6 +3395,10 @@
   "title" : "Ensure administrator users are not associated with API keys",
   "parameters" : [ ]
 }, {
+  "patternId" : "CKV_GCP_131",
+  "title" : "Ensure Google compute firewall ingress does not allow unrestricted NetBIOS-SSN port 139 access",
+  "parameters" : [ ]
+}, {
   "patternId" : "CKV_CIRCLECIPIPELINES_5",
   "title" : "Suspicious use of netcat with IP address",
   "parameters" : [ ]
@@ -3283,16 +3439,16 @@
   "title" : "Ensure plain-text management Telnet is not enabled for an Interface Management Profile",
   "parameters" : [ ]
 }, {
+  "patternId" : "CKV_GCP_142",
+  "title" : "Ensure SQL Server database 'external scripts enabled' flag is set to 'off'",
+  "parameters" : [ ]
+}, {
   "patternId" : "CKV_AZURE_99",
   "title" : "Ensure Cosmos DB accounts have restricted access",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_AZURE_238",
   "title" : "Ensure that all Azure Cognitive Services accounts are configured with a managed identity",
-  "parameters" : [ ]
-}, {
-  "patternId" : "CKV_AWS_147",
-  "title" : "Ensure that CodeBuild projects are encrypted using CMK",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_AWS_102",
@@ -3395,8 +3551,20 @@
   "title" : "Ensure the firewall ingress is not wide open",
   "parameters" : [ ]
 }, {
+  "patternId" : "CKV_GCP_145",
+  "title" : "Ensure GCP PostgreSQL 'log_statement' flag is set to 'ddl' or 'mod'",
+  "parameters" : [ ]
+}, {
   "patternId" : "CKV_AWS_371",
   "title" : "Ensure Amazon SageMaker Notebook Instance only allows for IMDSv2",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_ALI_46",
+  "title" : "Ensure no security groups allow ingress from 0.0.0.0:0 to port 20",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_AWS_147",
+  "title" : "Ensure that CodeBuild projects are encrypted using CMK",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_DOCKER_2",
@@ -3461,10 +3629,6 @@
 }, {
   "patternId" : "CKV_AWS_117",
   "title" : "Ensure that AWS Lambda function is configured inside a VPC",
-  "parameters" : [ ]
-}, {
-  "patternId" : "CKV_GHA_5",
-  "title" : "Found artifact build without evidence of cosign sign execution in pipeline",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_AZURE_114",
@@ -3569,6 +3733,14 @@
 }, {
   "patternId" : "CKV_AWS_10",
   "title" : "Ensure IAM password policy requires minimum length of 14 or greater",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_GHA_5",
+  "title" : "Found artifact build without evidence of cosign sign execution in pipeline",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_ALI_56",
+  "title" : "Ensure no security groups allow ingress from 0.0.0.0:0 to port 1433",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_AWS_345",
@@ -3995,6 +4167,10 @@
   "title" : "Ensure that Azure Cognitive Services account hosted with OpenAI is configured with data loss prevention",
   "parameters" : [ ]
 }, {
+  "patternId" : "CKV_AZURE_270",
+  "title" : "Ensure that SMB (TCP port 445) access is restricted from the internet",
+  "parameters" : [ ]
+}, {
   "patternId" : "CKV_GCP_107",
   "title" : "Cloud functions should not be public",
   "parameters" : [ ]
@@ -4255,6 +4431,10 @@
   "title" : "Ensure 'Public Access' is not Enabled for App configuration",
   "parameters" : [ ]
 }, {
+  "patternId" : "CKV_GCP_140",
+  "title" : "Ensure SQL Server database 'user options' flag is not set",
+  "parameters" : [ ]
+}, {
   "patternId" : "CKV2_GCP_14",
   "title" : "Ensure PostgreSQL database flag 'log_executor_stats' is set to 'off'",
   "parameters" : [ ]
@@ -4271,12 +4451,12 @@
   "title" : "Minimize Roles and ClusterRoles that grant permissions to escalate Roles or ClusterRoles",
   "parameters" : [ ]
 }, {
-  "patternId" : "CKV_ALI_33",
-  "title" : "Alibaba Cloud Cypher Policy are secure",
+  "patternId" : "CKV_GCP_135",
+  "title" : "Ensure Google compute firewall ingress does not allow unrestricted SMTP port 25 access",
   "parameters" : [ ]
 }, {
-  "patternId" : "CKV_LIN_1",
-  "title" : "Ensure no hard coded Linode tokens exist in provider",
+  "patternId" : "CKV_ALI_33",
+  "title" : "Alibaba Cloud Cypher Policy are secure",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_GCP_23",
@@ -4315,10 +4495,6 @@
   "title" : "Ensure CodePipeline Artifact store is using a KMS CMK",
   "parameters" : [ ]
 }, {
-  "patternId" : "CKV_AWS_365",
-  "title" : "Ensure SES Configuration Set enforces TLS usage",
-  "parameters" : [ ]
-}, {
   "patternId" : "CKV_CIRCLECIPIPELINES_7",
   "title" : "Suspicious use of curl in run task",
   "parameters" : [ ]
@@ -4351,6 +4527,14 @@
   "title" : "Ensure GitHub organization security settings require 2FA",
   "parameters" : [ ]
 }, {
+  "patternId" : "CKV_GCP_146",
+  "title" : "Ensure Vertex AI Workbench instances have vTPM enabled",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_LIN_1",
+  "title" : "Ensure no hard coded Linode tokens exist in provider",
+  "parameters" : [ ]
+}, {
   "patternId" : "CKV_BITBUCKETPIPELINES_1",
   "title" : "Ensure the pipeline image uses a non latest version tag",
   "parameters" : [ ]
@@ -4373,6 +4557,10 @@
 }, {
   "patternId" : "CKV_NCP_20",
   "title" : "Ensure Routing Table associated with Web tier subnet have the default route (0.0.0.0/0) defined to allow connectivity",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_ALI_51",
+  "title" : "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3306",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_AZURE_166",
@@ -4427,6 +4615,14 @@
   "title" : "Ensure that Vulnerability Assessment (VA) is enabled on a SQL server by setting a Storage Account",
   "parameters" : [ ]
 }, {
+  "patternId" : "CKV_AWS_365",
+  "title" : "Ensure SES Configuration Set enforces TLS usage",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_GCP_129",
+  "title" : "Ensure Google compute firewall ingress does not allow unrestricted Microsoft-DS port 445 access",
+  "parameters" : [ ]
+}, {
   "patternId" : "CKV2_AWS_45",
   "title" : "Ensure AWS Config recorder is enabled to record all supported resources",
   "parameters" : [ ]
@@ -4445,6 +4641,10 @@
 }, {
   "patternId" : "CKV_YC_3",
   "title" : "Ensure storage bucket is encrypted.",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_GCP_151",
+  "title" : "Ensure Vertex AI Workbench instances do not use single user JupyterLab access mode",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_AWS_370",
@@ -4475,6 +4675,10 @@
   "title" : "Ensure Tencent Cloud MySQL instances intranet ports are not set to the default 3306",
   "parameters" : [ ]
 }, {
+  "patternId" : "CKV_ALI_48",
+  "title" : "Ensure no security groups allow ingress from 0.0.0.0:0 to port 5900",
+  "parameters" : [ ]
+}, {
   "patternId" : "CKV_AWS_26",
   "title" : "Ensure all data stored in the SNS topic is encrypted",
   "parameters" : [ ]
@@ -4493,6 +4697,14 @@
 }, {
   "patternId" : "CKV_AWS_37",
   "title" : "Ensure Amazon EKS control plane logging is enabled for all log types",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_GCP_132",
+  "title" : "Ensure Google compute firewall ingress does not allow unrestricted Oracle DB port 1521 access",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_AZURE_268",
+  "title" : "Ensure that VNC Server (TCP port 5900) access is restricted from the internet",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_AZURE_40",
@@ -4535,6 +4747,10 @@
   "title" : "Ensure API management uses at least TLS 1.2",
   "parameters" : [ ]
 }, {
+  "patternId" : "CKV_AZURE_252",
+  "title" : "Ensure that CIFS (UDP port 445) access is restricted from the internet",
+  "parameters" : [ ]
+}, {
   "patternId" : "CKV2_AZURE_12",
   "title" : "Ensure that virtual machines are backed up using Azure Backup",
   "parameters" : [ ]
@@ -4549,6 +4765,10 @@
 }, {
   "patternId" : "CKV2_AWS_52",
   "title" : "Ensure AWS ElasticSearch/OpenSearch Fine-grained access control is enabled",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_GCP_143",
+  "title" : "Ensure SQL Server database 'remote access' flag is set to 'off'",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_ALI_37",
@@ -4751,14 +4971,6 @@
   "title" : "Bucket should not log to itself",
   "parameters" : [ ]
 }, {
-  "patternId" : "CKV2_AWS_56",
-  "title" : "Ensure AWS Managed IAMFullAccess IAM policy is not used.",
-  "parameters" : [ ]
-}, {
-  "patternId" : "CKV_K8S_8",
-  "title" : "Liveness Probe Should be Configured",
-  "parameters" : [ ]
-}, {
   "patternId" : "CKV_AWS_343",
   "title" : "Ensure Amazon Redshift clusters should have automatic snapshots enabled",
   "parameters" : [ ]
@@ -4797,6 +5009,22 @@
 }, {
   "patternId" : "CKV_AZURE_123",
   "title" : "Ensure that Azure Front Door uses WAF in \"Detection\" or \"Prevention\" modes",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_ALI_47",
+  "title" : "Ensure no security groups allow ingress from 0.0.0.0:0 to port 23",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV2_AWS_56",
+  "title" : "Ensure AWS Managed IAMFullAccess IAM policy is not used.",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_AZURE_271",
+  "title" : "Ensure that Microsoft Defender for Cloud is set to On for Containers",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_K8S_8",
+  "title" : "Liveness Probe Should be Configured",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_GCP_120",
@@ -4923,6 +5151,10 @@
   "title" : "Ensure that Cognitive Services accounts disable public network access",
   "parameters" : [ ]
 }, {
+  "patternId" : "CKV_AZURE_263",
+  "title" : "Ensure that SMTP (TCP port 25) access is restricted from the internet",
+  "parameters" : [ ]
+}, {
   "patternId" : "CKV_GITHUB_22",
   "title" : "Ensure private repository creation is limited to specific members",
   "parameters" : [ ]
@@ -4959,10 +5191,6 @@
   "title" : "Ensure that S3 buckets are encrypted with KMS by default",
   "parameters" : [ ]
 }, {
-  "patternId" : "CKV2_AZURE_44",
-  "title" : "Ensure Azure MySQL server is configured with private endpoint",
-  "parameters" : [ ]
-}, {
   "patternId" : "CKV_PAN_9",
   "title" : "Ensure a Log Forwarding Profile is selected for each security policy rule",
   "parameters" : [ ]
@@ -4981,6 +5209,10 @@
 }, {
   "patternId" : "CKV_YC_24",
   "title" : "Ensure passport account is not used for assignment. Use service accounts and federated accounts where possible.",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_GCP_149",
+  "title" : "Ensure Vertex AI Workbench instances have root access disabled",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_ALI_30",
@@ -5033,6 +5265,14 @@
 }, {
   "patternId" : "CKV2_OCI_2",
   "title" : "Ensure NSG does not allow all traffic on RDP port (3389)",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_AZURE_274",
+  "title" : "Ensure that Microsoft Defender for Cloud is set to On for Open-Source Relational Databases",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV2_AZURE_44",
+  "title" : "Ensure Azure MySQL server is configured with private endpoint",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_AZURE_155",
@@ -5109,6 +5349,10 @@
 }, {
   "patternId" : "CKV_AWS_66",
   "title" : "Ensure that CloudWatch Log Group specifies retention days",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_GCP_139",
+  "title" : "Ensure SQL Server database 'user connections' flag is set",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_AWS_327",
@@ -5203,6 +5447,10 @@
   "title" : "Ensure DocumentDB is encrypted at rest (default is unencrypted)",
   "parameters" : [ ]
 }, {
+  "patternId" : "CKV_AZURE_260",
+  "title" : "Ensure that DNS (TCP port 53) access is restricted from the internet",
+  "parameters" : [ ]
+}, {
   "patternId" : "CKV2_AZURE_19",
   "title" : "Ensure that Azure Synapse workspaces have no IP firewall rules attached",
   "parameters" : [ ]
@@ -5245,6 +5493,10 @@
 }, {
   "patternId" : "CKV_GCP_70",
   "title" : "Ensure the GKE Release Channel is set",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_AZURE_257",
+  "title" : "Ensure that MySQL (TCP port 3306) access is restricted from the internet",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_GLB_1",
@@ -5345,6 +5597,10 @@
 }, {
   "patternId" : "CKV_AZURE_246",
   "title" : "Ensure Azure AKS cluster HTTP application routing is disabled",
+  "parameters" : [ ]
+}, {
+  "patternId" : "CKV_GCP_138",
+  "title" : "Ensure MySQL database 'skip_show_database' flag is set to 'on'",
   "parameters" : [ ]
 }, {
   "patternId" : "CKV_DIO_1",
