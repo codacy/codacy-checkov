@@ -1,4 +1,3 @@
-import errno
 import os
 import re
 import sys
@@ -10,6 +9,8 @@ import signal
 from contextlib import contextmanager
 import traceback
 
+
+CHECKOV_LAUNCHER = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'checkov_launcher.py')
 
 checkovProcess = None
 
@@ -183,15 +184,9 @@ def runCheckov(config, srcDir):
         command = command + ['--framework', ','.join(frameworks)]
 
     global checkovProcess
-    try:
-        checkovProcess = Popen(command + file_opts, stdout=PIPE, cwd=srcDir, env=processEnv)
-    except OSError as e:
-        if e.errno != errno.E2BIG or not config.files:
-            raise
-        print(f"{len(config.files)} files do not fit in the command line, scanning the whole directory", file=sys.stderr)
-        checkovProcess = Popen(command + ['-d', '.'], stdout=PIPE, cwd=srcDir, env=processEnv)
+    checkovProcess = Popen([sys.executable, CHECKOV_LAUNCHER], stdin=PIPE, stdout=PIPE, cwd=srcDir, env=processEnv)
 
-    stdout = checkovProcess.communicate()[0]
+    stdout = checkovProcess.communicate(json.dumps(command + file_opts).encode('utf-8'))[0]
 
     if len(stdout) > 0:
         return json.loads(stdout.decode('utf-8'))
