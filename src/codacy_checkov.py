@@ -144,13 +144,33 @@ def selectFrameworks(files, rules):
     return frameworks
 
 
-def configFileSetsFrameworks(configFile):
+def readCheckovConfig(configFile):
     with open(configFile, 'r', encoding='utf-8') as file:
         try:
             checkovConfig = yaml.safe_load(file)
         except yaml.YAMLError:
-            return False
-    return isinstance(checkovConfig, dict) and any(key in checkovConfig for key in ('framework', 'skip-framework'))
+            return {}
+    return checkovConfig if isinstance(checkovConfig, dict) else {}
+
+
+def configFileSetsFrameworks(configFile):
+    checkovConfig = readCheckovConfig(configFile)
+    return any(key in checkovConfig for key in ('framework', 'skip-framework'))
+
+
+def configuredFrameworks(checkovConfig, key):
+    value = checkovConfig.get(key)
+    if value is None:
+        return None
+    values = value if isinstance(value, list) else [value]
+    return [f.strip() for v in values for f in str(v).split(',')]
+
+
+def configFileEnablesHelm(configFile):
+    checkovConfig = readCheckovConfig(configFile)
+    frameworks = configuredFrameworks(checkovConfig, 'framework')
+    skipped = configuredFrameworks(checkovConfig, 'skip-framework') or []
+    return (frameworks is None or 'all' in frameworks or 'helm' in frameworks) and 'helm' not in skipped
 
 
 TERRAFORM_EXTENSIONS = ('.tf', '.hcl')
@@ -184,9 +204,10 @@ def chartDirectory(srcDir, path):
     while True:
         if os.path.isfile(os.path.join(srcDir, directory, 'Chart.yaml')):
             return directory
-        if directory == '':
+        parent = os.path.dirname(directory)
+        if parent == directory:
             return None
-        directory = os.path.dirname(directory)
+        directory = parent
 
 
 def chartDirectories(srcDir, files):
@@ -268,7 +289,8 @@ def runCheckov(config, srcDir):
     files = [os.path.normpath(f) for f in config.files]
 
     # With --file, Checkov's Helm runner reports wrong paths, so charts are scanned as directories.
-    charts = chartDirectories(srcDir, files) if frameworks is not None and helmChecksEnabled(rules) else []
+    helmEnabled = configFileEnablesHelm(checkov_config) if frameworks is None else helmChecksEnabled(rules)
+    charts = chartDirectories(srcDir, files) if helmEnabled else []
     if frameworks is not None:
         frameworks = [f for f in frameworks if f != 'helm']
 

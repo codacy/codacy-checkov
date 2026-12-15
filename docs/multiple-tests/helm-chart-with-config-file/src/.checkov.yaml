@@ -1,0 +1,5 @@
+framework:
+  - helm
+  - kubernetes
+check:
+  - CKV_K8S_16
