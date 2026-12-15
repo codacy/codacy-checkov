@@ -1,0 +1,7 @@
+<module name="root">
+    <module name="CKV_AWS_3" />
+    <module name="CKV2_AWS_6" />
+    <module name="BeforeExecutionExclusionFileFilter">
+        <property name="fileNamePattern" value="^(variables|public_access_block)\.tf$"/>
+    </module>
+</module>
