@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<checkstyle version="4.3">
+    <file name="app/main.tf">
+        <error source="CKV_AWS_3" line="5" message="Ensure all data stored in the EBS is securely encrypted" severity="warning" />
+    </file>
+</checkstyle>

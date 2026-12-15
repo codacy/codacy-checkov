@@ -44,6 +44,8 @@ This section is written for an AI coding agent (or a human) tasked with updating
 
 This is a **Codacy engine**: a thin Python wrapper (`src/codacy_checkov.py`) that shells out to the [Checkov](http://www.checkov.io/) CLI and packages it as a Docker image Codacy's platform can run against a customer's infrastructure-as-code source. `codacy_checkov.py` reads `/.codacyrc`, builds a `checkov` command line from the enabled patterns (or a `.checkov.yaml`/`.checkov.yml` config file found in the source directory), runs it, and translates the JSON `failed_checks` output into Codacy's result format.
 
+When `/.codacyrc` lists files (Codacy sends only the files it has no cached results for), the wrapper reports results only for those files, but gives Checkov what their results depend on: the other Terraform files of their directory (Checkov links Terraform blocks only within a directory), and the whole Helm chart they belong to, scanned with `-d` (with `-f`, Checkov's Helm runner reports wrong paths). The `terraform-context-from-unrequested-files` and `helm-chart-from-template` tests check this; if a Checkov bump breaks them, Checkov changed what a file's results depend on.
+
 The `docs/` directory is not just documentation — it is **machine-consumed configuration**:
 
 - `docs/patterns.json` — the full list of Checkov checks ("patterns") Codacy knows about, generated. Do not hand-edit.

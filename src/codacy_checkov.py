@@ -153,10 +153,57 @@ def configFileSetsFrameworks(configFile):
     return isinstance(checkovConfig, dict) and any(key in checkovConfig for key in ('framework', 'skip-framework'))
 
 
-def runCheckov(config, srcDir):
-    file_opts = ([opt for f in config.files for opt in ['-f', f]]
-                 if config.files
-                 else ['-d', '.'])
+TERRAFORM_EXTENSIONS = ('.tf', '.hcl')
+
+
+def terraformSiblings(srcDir, path):
+    directory = os.path.dirname(path)
+    try:
+        names = sorted(os.listdir(os.path.join(srcDir, directory)))
+    except OSError:
+        return []
+    return [os.path.join(directory, name) for name in names
+            if name.endswith(TERRAFORM_EXTENSIONS) and os.path.isfile(os.path.join(srcDir, directory, name))]
+
+
+# Checkov links Terraform blocks only within a directory, so a file's results need the rest of its directory.
+def withContext(files, srcDir):
+    allFiles = list(files)
+    seen = set(files)
+    for f in files:
+        if f.endswith(TERRAFORM_EXTENSIONS):
+            for sibling in terraformSiblings(srcDir, f):
+                if sibling not in seen:
+                    seen.add(sibling)
+                    allFiles.append(sibling)
+    return allFiles
+
+
+def chartDirectory(srcDir, path):
+    directory = os.path.dirname(path)
+    while True:
+        if os.path.isfile(os.path.join(srcDir, directory, 'Chart.yaml')):
+            return directory
+        if directory == '':
+            return None
+        directory = os.path.dirname(directory)
+
+
+def chartDirectories(srcDir, files):
+    charts = []
+    for f in files:
+        chart = chartDirectory(srcDir, f)
+        if chart is not None and chart not in charts:
+            charts.append(chart)
+    return charts
+
+
+def helmChecksEnabled(rules):
+    patternIds = rules[1].split(',') if rules[1] else []
+    return patternIds == [] or any(p.startswith(('CKV_K8S_', 'CKV2_K8S_')) for p in patternIds)
+
+
+def launchCheckov(args, srcDir):
     processEnv = os.environ.copy()
     processEnv["http_proxy"] = "http://127.0.0.1"
     processEnv["https_proxy"] = "https://127.0.0.1"
@@ -164,33 +211,77 @@ def runCheckov(config, srcDir):
     processEnv["RENDER_EDGES_DUPLICATE_ITER_COUNT"] = "10"
     processEnv.setdefault("CHECKOV_PARALLELIZATION_TYPE", "none")
 
+    global checkovProcess
+    checkovProcess = Popen([sys.executable, CHECKOV_LAUNCHER], stdin=PIPE, stdout=PIPE, cwd=srcDir, env=processEnv)
+
+    stdout = checkovProcess.communicate(json.dumps(args).encode('utf-8'))[0]
+
+    if len(stdout) == 0:
+        raise RuntimeError(f"Checkov exited with code {checkovProcess.returncode} without output")
+    return json.loads(stdout.decode('utf-8'))
+
+
+def toResults(reports, directory=''):
+    # Checkov can either return a single report or a list of reports
+    # for every "check_type" ("kubernetes", "serverless", etc.)
+    # When it returns a root report we wrap it in a list
+    if isinstance(reports, dict):
+        reports = [reports]
+
+    res = []
+
+    for report in reports:
+        if 'results' in report: # when Checkov finds no resources it returns only a summary, without 'results'
+            failed_checks = report['results']['failed_checks']
+            for failed_check in failed_checks:
+                filename = os.path.normpath(os.path.join(directory, failed_check['repo_file_path'].lstrip('/')))
+                res.append(Result(
+                    filename, failed_check['check_name'], failed_check['check_id'], failed_check['file_line_range'][0]))
+        else:
+            print("Checkov found no resources to scan", file=sys.stderr)
+    return res
+
+
+def runCheckov(config, srcDir):
     checkov_config = findCheckovConfigFile(srcDir)
     config_file_opts = ['--config-file', checkov_config] if checkov_config else []
 
     # If rules are specified, it's because the tool is relying on the UI patterns. If not, it's using the configuration file
     if config.rules != [] and config.rules[1] == '' and config_file_opts != []: #if rules are empty but there's a config file
         command = ['checkov', '-o', 'json', '--quiet', '--skip-download'] + config_file_opts
+        rules = ['-c', '']
         if configFileSetsFrameworks(checkov_config):
             frameworks = None
         else:
-            frameworks = selectFrameworks(config.files or listFiles(srcDir), ['-c', ''])
+            frameworks = selectFrameworks(config.files or listFiles(srcDir), rules)
     else: # if there are rules
         command = ['checkov', '-o', 'json', '--quiet', '--skip-download'] + config.rules
-        frameworks = selectFrameworks(config.files or listFiles(srcDir), config.rules)
+        rules = config.rules
+        frameworks = selectFrameworks(config.files or listFiles(srcDir), rules)
 
-    if frameworks == []:
-        return []
+    if not config.files:
+        if frameworks == []:
+            return []
+        framework_opts = ['--framework', ','.join(frameworks)] if frameworks is not None else []
+        return toResults(launchCheckov(command + framework_opts + ['-d', '.'], srcDir))
+
+    files = [os.path.normpath(f) for f in config.files]
+
+    # With --file, Checkov's Helm runner reports wrong paths, so charts are scanned as directories.
+    charts = chartDirectories(srcDir, files) if frameworks is not None and helmChecksEnabled(rules) else []
     if frameworks is not None:
-        command = command + ['--framework', ','.join(frameworks)]
+        frameworks = [f for f in frameworks if f != 'helm']
 
-    global checkovProcess
-    checkovProcess = Popen([sys.executable, CHECKOV_LAUNCHER], stdin=PIPE, stdout=PIPE, cwd=srcDir, env=processEnv)
+    results = []
+    if frameworks != []:
+        framework_opts = ['--framework', ','.join(frameworks)] if frameworks is not None else []
+        file_opts = [opt for f in withContext(files, srcDir) for opt in ['-f', f]]
+        results += toResults(launchCheckov(command + framework_opts + file_opts, srcDir))
+    for chart in charts:
+        results += toResults(launchCheckov(command + ['--framework', 'helm', '-d', chart or '.'], srcDir), chart)
 
-    stdout = checkovProcess.communicate(json.dumps(command + file_opts).encode('utf-8'))[0]
-
-    if len(stdout) == 0:
-        raise RuntimeError(f"Checkov exited with code {checkovProcess.returncode} without output")
-    return json.loads(stdout.decode('utf-8'))
+    requested = set(files)
+    return [r for r in results if r.filename in requested]
 
 
 def readConfiguration(configFile):
@@ -213,26 +304,7 @@ def readConfiguration(configFile):
 
 def runTool(configFile, srcDir):
     config = readConfiguration(configFile)
-    reports = runCheckov(config,srcDir)
-
-    # Checkov can either return a single report or a list of reports
-    # for every "check_type" ("kubernetes", "serverless", etc.)
-    # When it returns a root report we wrap it in a list
-    if isinstance(reports, dict):
-        reports = [reports]
-
-    res = []
-
-    for report in reports:
-        if 'results' in report: # when Checkov finds no resources it returns only a summary, without 'results'
-            failed_checks = report['results']['failed_checks']
-            for failed_check in failed_checks:
-                filename = failed_check['repo_file_path'].lstrip('/')
-                res.append(Result(
-                    filename, failed_check['check_name'], failed_check['check_id'], failed_check['file_line_range'][0]))
-        else:
-            print("Checkov found no resources to scan", file=sys.stderr)
-    return res
+    return runCheckov(config, srcDir)
 
 
 def resultsToJson(results):
