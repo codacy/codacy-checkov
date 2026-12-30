@@ -192,9 +192,8 @@ os.write.over(
   createFolders = true
 )
 
-// Prisma Cloud's policy reference has a description for many Checkov checks. Its license is not
-// stated in that repo, so confirm it before shipping the text. Set PRISMA_DOCS_DIR to a checkout of
-// github.com/PaloAltoNetworks/prisma-cloud-docs; without it, the links to Bridgecrew guidelines are used.
+// Prisma Cloud's policy reference has a description for many Checkov checks. Set PRISMA_DOCS_DIR to a
+// checkout of github.com/PaloAltoNetworks/prisma-cloud-docs; without it, the links to Bridgecrew guidelines are used.
 val prismaPolicyDir: Option[os.Path] =
   sys.env.get("PRISMA_DOCS_DIR").map(dir => os.Path(dir, os.pwd) / "docs" / "en" / "enterprise-edition" / "policy-reference")
 
