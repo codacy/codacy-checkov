@@ -1,1 +1,3 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-aws-ssm-parameter-is-encrypted).
+As a best practice enable encryption for your AWS SSM Parameter to improve data security without making changes to your business or applications.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

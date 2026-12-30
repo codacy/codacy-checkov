@@ -1,1 +1,6 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/ensure-s3-bucket-does-not-allow-access-to-all-authenticated-users).
+This policy identifies S3 buckets accessible to any authenticated AWS users.
+Amazon S3 allows customer to store and retrieve any type of content from anywhere in the web.
+Often, customers have legitimate reasons to expose the S3 bucket to public, for example to host website content.
+However, these buckets often contain highly sensitive enterprise data which if left accessible to anyone with valid AWS credentials, may result in sensitive data leaks.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

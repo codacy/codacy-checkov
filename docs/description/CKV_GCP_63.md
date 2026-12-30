@@ -1,1 +1,4 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/google-cloud-policies/google-cloud-storage-gcs-policies/bc-gcp-logging-3).
+A check to ensure that the specified logging bucket is not itself.
+A bucket must not log access to itself, logging requires a second separate bucket.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

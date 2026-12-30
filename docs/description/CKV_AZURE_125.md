@@ -1,1 +1,4 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/ensure-that-active-directory-is-used-for-service-fabric-authentication).
+A Service Fabric cluster requires creating Azure Active Directory (AD) applications to control access to the cluster: one web application and one native application.
+After the applications are created, you will be required to assign users to read-only and admin roles.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

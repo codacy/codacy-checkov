@@ -1,1 +1,3 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/alibaba-policies/alibaba-logging-policies/ensure-alibaba-cloud-oss-bucket-has-access-logging-enabled).
+Enabling 'Access Logging' for an Alibaba Cloud OSS bucket allows you to record information about each request made to the bucket, including the request type, the source IP address, the object accessed, and the response status. This feature is beneficial for tracking and monitoring access to the bucket, identifying potential security risks or unauthorized access, and enhancing overall security and management of the bucket. In addition, access logging serves as a useful tool for auditing purposes, as it provides a comprehensive record of all requests made to the bucket.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

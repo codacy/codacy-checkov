@@ -1,1 +1,4 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-aws-kendra-index-server-side-encryption-uses-customer-managed-keys-cmks).
+Health checks ensure that a target is reachable before sending traffic from a load balancer to the endpoint.
+This is a best practice compared to blindly sending traffic to what can be unhealthy targets.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

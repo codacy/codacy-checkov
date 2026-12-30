@@ -1,1 +1,5 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/iam-9-1).
+Password policies are used to enforce the creation and use of password complexity.
+Your IAM password policy should be set for passwords to require the inclusion of different character types.
+The password policy should enforce passwords contain a minimum of 14 characters, this increases security, especially from a brute force attack.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

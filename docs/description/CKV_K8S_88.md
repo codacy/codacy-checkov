@@ -1,1 +1,5 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/kubernetes-policies/kubernetes-policy-index/ensure-that-the-insecure-port-argument-is-set-to-0).
+Do not bind to insecure port.
+Setting up the apiserver to serve on an insecure port would allow unauthenticated and unencrypted access to your master node.
+This would allow attackers who could access this port, to easily take control of the cluster.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

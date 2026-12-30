@@ -1,1 +1,4 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-14-data-encrypted-at-rest).
+SSE helps prevent unauthorized access to S3 buckets.
+Encrypting and decrypting data at the S3 bucket level is transparent to users when accessing data.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

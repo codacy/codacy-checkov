@@ -1,1 +1,4 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-secrets-manager-secret-is-encrypted-using-kms).
+By default, secrets manager secrets are encrypted using the AWS-managed key `aws/secretsmanager`.
+It is best practice to explicitly provide a customer managed key to use instead.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

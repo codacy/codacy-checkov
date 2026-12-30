@@ -1,1 +1,5 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/kubernetes-policies/kubernetes-policy-index/ensure-that-the-tls-cert-file-and-tls-private-key-file-arguments-are-set-as-appropriate-for-kubelet).
+API server communication contains sensitive parameters that should remain encrypted in transit.
+Configure the API server to serve only HTTPS traffic by setup TLS connection on the API server.
+By default, --tls-cert-file and --tls-private-key-file arguments are not set.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

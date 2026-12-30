@@ -1,1 +1,7 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/kubernetes-policies/kubernetes-policy-index/ensure-that-the-request-timeout-argument-is-set-as-appropriate).
+Set global request timeout for API server requests as appropriate.
+Setting global request timeout allows extending the API server request timeout limit to a duration appropriate to the user's connection speed.
+By default, it is set to 60 seconds which might be problematic on slower connections making cluster resources inaccessible once the data volume for requests exceeds what can be transmitted in 60 seconds.
+But, setting this timeout limit to be too large can exhaust the API server resources making it prone to Denial-of-Service attack.
+Hence, it is recommended to set this limit as appropriate and change the default limit of 60 seconds only if needed.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

@@ -192,9 +192,64 @@ os.write.over(
   createFolders = true
 )
 
-checkovChecks.collect { case CheckovCheck(id, _, _, _, _, Some(url)) =>
-  os.write.over(
-    os.pwd / "docs" / "description" / s"$id.md",
-    s"More information [here]($url).\n"
-  )
+// Prisma Cloud's policy reference has a description for many Checkov checks. Set PRISMA_DOCS_DIR to a
+// checkout of github.com/PaloAltoNetworks/prisma-cloud-docs; without it, the links to Bridgecrew guidelines are used.
+val prismaPolicyDir: Option[os.Path] =
+  sys.env.get("PRISMA_DOCS_DIR").map(dir => os.Path(dir, os.pwd) / "docs" / "en" / "enterprise-edition" / "policy-reference")
+
+val checkovIdInAsciidoc = """\[(CKV[A-Za-z0-9_]+)\]""".r
+
+val codeBlockLanguage = """\[(?:source)?,\s*(\w+)\]""".r
+
+// AsciiDoc to Markdown for the parts a description uses: code blocks, comments, list continuations
+def asciidocToMarkdown(lines: List[String]): String = {
+  val (converted, _, _) = lines.foldLeft((List.empty[String], Option.empty[String], false)) {
+    case ((acc, language, inCode), raw) =>
+      val line = raw.replace("& lt;", "<").replace("& gt;", ">")
+      val trimmed = line.trim
+      if (trimmed == "----") {
+        if (inCode) (acc :+ "```", None, false) else (acc :+ s"```${language.getOrElse("")}", None, true)
+      } else if (inCode) {
+        (acc :+ line, language, true)
+      } else if (trimmed.startsWith("//") || trimmed == "+") {
+        (acc, language, false)
+      } else trimmed match {
+        case codeBlockLanguage(lang) => (acc, Some(lang), false)
+        case _                       => (acc :+ line, None, false)
+      }
+  }
+  converted.mkString("\n").trim
+}
+
+val prismaDescriptions: Map[String, String] = prismaPolicyDir.toSeq
+  .flatMap(os.walk(_).filter(_.ext == "adoc"))
+  .flatMap { file =>
+    val lines = os.read.lines(file).toList
+    val body = asciidocToMarkdown(
+      lines
+        .dropWhile(_.trim != "=== Description")
+        .drop(1)
+        .takeWhile(line => !line.trim.startsWith("===") && !line.trim.startsWith("////"))
+    )
+    val checkovId = lines.flatMap(line => checkovIdInAsciidoc.findFirstMatchIn(line).map(_.group(1))).headOption
+    for {
+      id <- checkovId
+      if body.nonEmpty
+    } yield id -> body
+  }
+  .toMap
+
+println(s"Prisma Cloud descriptions used for ${checkovChecks.count(c => prismaDescriptions.contains(c.Id))} of ${checkovChecks.size} checks")
+
+checkovChecks.foreach { case CheckovCheck(id, _, _, _, _, url) =>
+  val content = prismaDescriptions.get(id) match {
+    case Some(body) =>
+      Some(
+        s"$body\n\nSource: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).\n"
+      )
+    case None => url.map(u => s"More information [here]($u).\n")
+  }
+  content.foreach { text =>
+    os.write.over(os.pwd / "docs" / "description" / s"$id.md", text)
+  }
 }

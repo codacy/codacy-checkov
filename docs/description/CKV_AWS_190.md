@@ -1,1 +1,10 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-general-110).
+Amazon FSx for Lustre uses a KMS key, either the AWS managed key for Amazon FSx or a custom KMS key, to encrypt and decrypt file system data.
+All scratch FSx for Lustre file systems are encrypted at rest with keys managed by the service.
+Data is encrypted using an XTS-AES-256 block cipher.
+Data is automatically encrypted before being written to the file system, and is automatically decrypted as it is read.
+The keys used to encrypt scratch file systems at-rest are unique per file system and destroyed after the file system is deleted.
+For persistent file systems, you choose the KMS key used to encrypt and decrypt data, either the AWS managed key for Amazon FSx or a custom KMS key.
+You specify which key to use when you create a persistent file system.
+You can enable, disable, or revoke grants on this KMS key.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

@@ -1,1 +1,3 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/alibaba-policies/alibaba-general-policies/ensure-alibaba-cloud-launch-template-data-disks-are-encrypted).
+As a best practice enable encryption for your Alibaba Cloud launch template data disks to improve data security without making changes to your business or applications.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

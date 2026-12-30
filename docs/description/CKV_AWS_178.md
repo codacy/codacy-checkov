@@ -1,1 +1,4 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-fx-ontap-file-system-is-encrypted-by-kms-using-a-customer-managed-key-cmk).
+This is a simple check to ensure that  fx ontap file system is using AWS key management - KMS to encrypt its contents.
+To resolve add the ARN of your KMS or link on creation of the cluster
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

@@ -1,1 +1,4 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-logging-24).
+These logs can be used to analyse traffic patterns and troubleshoot security and operational issues.
+It is recommended that you set your cluster to optionally export its' logs to AWS Cloudwatch.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

@@ -1,1 +1,4 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/ensure-that-managed-identity-provider-is-enabled-for-app-services).
+Managed service identity in App Service makes the app more secure by eliminating secrets from the app, such as credentials in the connection strings.
+When registering with Azure Active Directory in the app service, the app will connect to other Azure services securely without the need of username and passwords.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

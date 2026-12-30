@@ -1,1 +1,3 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/alibaba-policies/alibaba-iam-policies/ensure-alibaba-cloud-ram-password-policy-prevents-password-reuse).
+By default, the password policy for Alibaba Cloud RAM accounts (account) does not enforce restrictions on password reuse. If users reuse passwords, they become more vulnerable to password-related attacks, as it allows attackers to guess or recover an old password. To mitigate this risk and prevent unauthorized access to an account, enforce restrictions on password reuse to make it harder for attackers to guess or recover an old password. This policy identifies accounts that do not enforce restrictions on password reuse.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

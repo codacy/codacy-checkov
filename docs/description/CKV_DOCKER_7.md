@@ -1,1 +1,7 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-the-base-image-uses-a-non-latest-version-tag).
+When possible, it is recommended to pin the version for the base image in your Dockerfiles.
+There are a number of potential issues that may be caused when using the `latest` tag.
+Since `latest` is the default tag when a tag is not specified, it does not automatically refer to the latest version of the image.
+This can lead to the use of outdated images and in the case of production deployments, using a dynamic version can cause unexpected behavior and difficulty in determining which version is being currently used.
+It is best practice to be specific as possible about what is running to make operations predictable and reliable
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).
