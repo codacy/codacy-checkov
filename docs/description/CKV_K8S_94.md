@@ -1,1 +1,6 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/kubernetes-policies/kubernetes-policy-index/ensure-that-the-audit-log-maxsize-argument-is-set-to-100-or-as-appropriate).
+Rotate log files on reaching 100 MB or as appropriate.
+Kubernetes automatically rotates the log files.
+Retaining old log files ensures that you would have sufficient log data available for carrying out any investigation or correlation.
+If you have set file size of 100 MB and the number of old log files to keep as 10, you would approximate have 1 GB of log data that you could potentially use for your analysis.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

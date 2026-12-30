@@ -1,1 +1,4 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/alibaba-policies/alibaba-general-policies/ensure-alibaba-cloud-disk-is-encrypted-with-customer-master-key).
+Encrypting your disk with a CMK helps protect your data from unauthorized access or tampering.
+By encrypting your bucket, you can ensure that only authorized users with the correct key can access and decrypt the data, and that the data is protected while in storage.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

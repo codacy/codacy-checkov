@@ -1,1 +1,4 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/alibaba-policies/alibaba-iam-policies/ensure-alibaba-cloud-ram-enforces-mfa).
+Enforcing MFA helps protect your data from unauthorized access or tampering by requiring users to provide additional verification before accessing resources.
+By enabling MFA, you can help ensure that only authorized users with the correct credentials can access your resources.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

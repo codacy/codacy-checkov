@@ -1,1 +1,4 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-aws-cloudsearch-uses-https).
+CloudSearch is a managed search service for your web service.
+CloudSearch Domains allow you to enforce that requests come over HTTPS, encrypting those requests.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

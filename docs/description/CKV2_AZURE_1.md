@@ -1,1 +1,8 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/ensure-storage-for-critical-data-are-encrypted-with-customer-managed-key).
+Enable sensitive data encryption at rest using Customer Managed Keys (CMKs) rather than Microsoft Managed keys.
+By default, data in the storage account is encrypted using Microsoft Managed Keys at rest.
+All Azure Storage resources are encrypted, including blobs, disks, files, queues, and tables.
+All object metadata is also encrypted.
+However, if you want to control and manage this encryption key yourself, you can specify a customer-managed key, that key is used to protect and control access to the key that encrypts your data.
+You can also choose to automatically update the key version used for Azure Storage encryption whenever a new version is available in the associated Key Vault.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

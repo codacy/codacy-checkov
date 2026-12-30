@@ -1,1 +1,5 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/google-cloud-policies/google-cloud-general-policies/ensure-that-cloud-kms-cryptokeys-are-not-anonymously-or-publicly-accessible).
+*Cloud KMS cryptokeys* are your encryption keys that protect your data in GCP. 
+Allowing anonymous or public access to a cryptokey could allow untrusted individuals to access your sensitive data. 
+We recommend you ensure anonymous and public access to *Cloud KMS cryptokeys* is not allowed.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

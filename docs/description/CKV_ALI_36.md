@@ -1,1 +1,6 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/alibaba-policies/alibaba-general-policies/ensure-alibaba-cloud-rds-instance-has-log-disconnections-enabled-1).
+Enabling the log_disconnections database flag logs at the end of each session, including the session duration.
+RDS does not log session details by default, including duration and session end details.
+Enabling the log_disconnections database flag creates log entries at the end of each session, which is useful when troubleshooting issues and determining unusual activity across a period.
+We recommended you set the log_disconnections flag for a PostgreSQL instance to On.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

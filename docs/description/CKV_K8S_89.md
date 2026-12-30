@@ -1,1 +1,5 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/kubernetes-policies/kubernetes-policy-index/ensure-that-the-secure-port-argument-is-not-set-to-0).
+Do not disable the secure port.
+The secure port is used to serve https with authentication and authorization.
+If you disable it, no https traffic is served and all traffic is served unencrypted.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

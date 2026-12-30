@@ -1,1 +1,3 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/ensure-that-php-version-is-the-latest-if-used-to-run-the-web-app).
+Azure App Service web applications developed with the PHP should use the latest available version of PHP to ensure the latest security fixes are in use.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

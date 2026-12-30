@@ -1,1 +1,5 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-52).
+Encrypting your Amazon DynamoDB helps protect your data from unauthorized access or tampering.
+That way, you can ensure that only authorized users can access and modify the contents of your DBs.
+Such action can help protect against external threats such as hackers or malware, as well as internal threats such as accidental or unauthorized access.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

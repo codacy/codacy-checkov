@@ -1,1 +1,8 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/ensure-that-vulnerability-assessment-va-is-enabled-on-a-sql-server-by-setting-a-storage-account).
+Enable Vulnerability Assessment (VA) service scans for critical SQL servers and corresponding SQL databases.
+Enabling Azure Defender for SQL server does not enables Vulnerability Assessment capability for individual SQL databases unless storage account is set to store the scanning data and reports.
+The Vulnerability Assessment service scans databases for known security vulnerabilities and highlight deviations from best practices, such as misconfigurations, excessive permissions, and unprotected sensitive data.
+Results of the scan include actionable steps to resolve each issue and provide customized remediation scripts where applicable.
+Additionally an assessment report can be customized by setting an acceptable baseline for permission configurations, feature configurations, and database settings.
+We recommend you ensure Vulnerability Assessment is enabled on a SQL server by setting a Storage Account.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

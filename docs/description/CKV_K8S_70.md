@@ -1,1 +1,6 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/kubernetes-policies/kubernetes-policy-index/ensure-that-the-token-auth-file-parameter-is-not-set).
+Do not use token based authentication.
+The token-based authentication utilizes static tokens to authenticate requests to the apiserver.
+The tokens are stored in clear-text in a file on the apiserver, and cannot be revoked or rotated without restarting the apiserver.
+Hence, do not use static token-based authentication.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

@@ -1,1 +1,4 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-aws-memorydb-data-is-encrypted-in-transit).
+This policy identifies the AWS MemoryDB  that are configured with disabled in-transit data encryption.
+It is recommended that these resources will be configured with in-transit data encryption to minimize risk for sensitive data being leaked.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

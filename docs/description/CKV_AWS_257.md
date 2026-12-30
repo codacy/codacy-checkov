@@ -1,1 +1,4 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-aws-codecommit-branch-changes-have-at-least-2-approvals).
+The best practice for merging new code into a code base is to have at least two reviewers.
+AWS CodeCommit can enforce this policy.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

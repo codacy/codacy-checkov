@@ -1,1 +1,6 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/kubernetes-policies/kubernetes-policy-index/ensure-that-the-anonymous-auth-argument-is-set-to-false).
+Disable anonymous requests to the Kubelet server.
+When enabled, requests that are not rejected by other configured authentication methods are treated as anonymous requests.
+These requests are then served by the Kubelet server.
+You should rely on authentication to authorize access and disallow anonymous requests.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

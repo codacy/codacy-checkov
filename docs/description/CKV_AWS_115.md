@@ -1,1 +1,5 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-aws-lambda-function-is-configured-for-function-level-concurrent-execution-limit).
+Adding concurrency to Lambda initializes that number of execution environments for multiple parallel requests at low latency.
+However, this could spike costs and open the door for abuse.
+Adding concurrency limits can prevent a rapid spike in usage and costs, while also increasing or lowering the default concurrency limit.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

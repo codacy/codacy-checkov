@@ -1,1 +1,4 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/google-cloud-policies/google-cloud-general-policies/ensure-gcp-sql-database-uses-the-latest-major-version).
+Using the latest major version for your Google Cloud Platform (GCP) SQL database can help improve the security and reliability of your database.
+Newer versions of software often include security updates and bug fixes that can help protect your database from potential threats and improve its performance.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

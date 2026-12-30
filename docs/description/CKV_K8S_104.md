@@ -1,1 +1,5 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/kubernetes-policies/kubernetes-policy-index/ensure-that-the-etcd-cafile-argument-is-set-as-appropriate).
+Where etcd encryption is used, appropriate providers should be configured.
+Where etcd encryption is used, it is important to ensure that the appropriate set of encryption providers is used.
+Currently, the aescbc, kms and secretbox are likely to be appropriate options.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

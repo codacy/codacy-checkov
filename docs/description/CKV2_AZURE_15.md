@@ -1,1 +1,6 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-general-policies/ensure-that-azure-data-factories-are-encrypted-with-a-customer-managed-key).
+Use customer-managed keys to manage the encryption at rest of your Azure Data Factory.
+By default, customer data is encrypted with service-managed keys, but customer-managed keys are commonly required to meet regulatory compliance standards.
+Customer-managed keys enable the data to be encrypted with an Azure Key Vault key created and owned by you.
+You have full control and responsibility for the key lifecycle, including rotation and management.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

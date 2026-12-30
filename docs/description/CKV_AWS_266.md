@@ -1,1 +1,4 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-aws-rds-db-snapshot-uses-customer-managed-keys-cmks).
+This policy identifies database snapshots that were not encrypted with KMS.
+It is a best practice to manage your own encryption keys for all storage volumes and snapshots.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

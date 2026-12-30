@@ -1,1 +1,6 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/kubernetes-policies/kubernetes-policy-index/ensure-that-the-admission-control-plugin-alwaysadmit-is-not-set).
+Do not allow all requests.
+Setting admission control plugin AlwaysAdmit allows all requests and does not filter any requests.
+The AlwaysAdmit admission controller was deprecated in Kubernetes v1.13.
+Its behavior was equivalent to turning off all admission controllers.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

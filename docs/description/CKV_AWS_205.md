@@ -1,1 +1,3 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-aws-ami-launch-permissions-are-limited).
+It is recommended not to give the ability to launch AMIs across multiple accounts, and if it is implemented, make sure it is properly used.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

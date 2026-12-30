@@ -1,1 +1,4 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/google-cloud-policies/google-cloud-kubernetes-policies/enable-vpc-flow-logs-and-intranode-visibility).
+Enable VPC Flow Logs and Intranode Visibility to see pod-level traffic, even for traffic within a worker node.
+With this feature, you can use VPC Flow Logs or other VPC features for intranode traffic.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).

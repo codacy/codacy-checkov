@@ -1,1 +1,4 @@
-More information [here](https://docs.prismacloud.io/en/enterprise-edition/policy-reference/oci-policies/storage/ensure-oci-block-storage-block-volume-has-backup-enabled).
+This policy identifies the OCI Block Storage Volumes that are do not have backup enabled.
+It is recommended to have block volume backup policies on each block volume that the block volume can be restored during data loss events.
+
+Source: [Prisma Cloud policy reference](https://github.com/PaloAltoNetworks/prisma-cloud-docs).
